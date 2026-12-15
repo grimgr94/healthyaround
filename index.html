@@ -424,6 +424,25 @@ h1 em{font-style:normal;color:var(--accent)}
 
 .actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
 .actions .note-s{margin:0 0 0;font-size:11.5px;color:var(--ink2);line-height:1.55;text-align:center}
+
+/* ── 1:1 상담 신청 (결과 맨 아래 · 선택) ────── */
+.consult{border-color:color-mix(in srgb,var(--accent) 32%,var(--line))}
+.consult-lede{margin:-4px 0 14px;font-size:13px;line-height:1.6;color:var(--ink2);word-break:keep-all}
+.consult-field{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.consult-field label{font-size:11.5px;font-weight:600;color:var(--ink2)}
+.consult-field label span{font-weight:500;opacity:.75}
+.consult-field input{
+  font:inherit;font-size:15px;color:var(--ink);
+  background:var(--surface2);border:1px solid transparent;border-radius:12px;
+  padding:13px 12px;width:100%;min-width:0;
+  transition:border-color .15s,background .15s;
+}
+.consult-field input::placeholder{color:var(--ink2);opacity:.6}
+.consult-field input:focus{outline:none;background:var(--surface);border-color:var(--accent)}
+.consult-field input.err{background:color-mix(in srgb,var(--bad) 9%,var(--surface2));border-color:var(--bad)}
+.consult .sendline{margin-top:10px}
+.consult-alt{margin:12px 0 2px;font-size:11.5px;line-height:1.6;color:var(--ink2);text-align:center;word-break:keep-all}
+.consult .note-s{margin:6px 0 0;font-size:11.5px;color:var(--ink2);line-height:1.55;text-align:center}
 .btn.dashed{
   background:transparent;border:1px dashed var(--line);color:var(--ink2);
   box-shadow:none;font-size:13.5px;font-weight:600;padding:13px;
@@ -490,11 +509,11 @@ body.in-quiz .toast{bottom:calc(104px + env(safe-area-inset-bottom))}
     <div class="card hero">
       <div class="brand">USANA · Life Style</div>
       <h1>라이프스타일<br><em>건강체크</em></h1>
-      <p class="lede">내 몸의 10가지 시스템 균형 확인.<br>50문항 중 해당되는 것을 고르면, 영역별 균형과 지금 필요한 제안이 바로 나옵니다.</p>
+      <p class="lede">1분이면, 내 몸에서 가장 관리가 필요한 영역을 확인할 수 있어요.<br>전화번호 입력 없이 결과를 바로 볼 수 있습니다.</p>
       <div class="chips">
         <span>50문항</span>
         <span>약 1~2분</span>
-        <span class="q">10개 시스템 진단</span>
+        <span class="q">이름만 입력</span>
       </div>
       <svg class="pulse" viewBox="0 0 320 56" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 30 H88 l7 -17 l6 32 l6 -24 l5 9 H188 l8 -15 l6 27 l7 -13 H320"
@@ -504,35 +523,16 @@ body.in-quiz .toast{bottom:calc(104px + env(safe-area-inset-bottom))}
     </div>
 
     <div class="card" id="infocard" style="margin-top:14px">
-      <div class="sec"><h2>기본 정보</h2><span>Profile</span></div>
+      <div class="sec"><h2>이름만 적고 시작</h2><span>Start</span></div>
       <div class="fields">
-        <div class="field">
-          <label for="f-name">성명</label>
-          <input id="f-name" data-info="name" type="text" placeholder="홍길동" autocomplete="name">
-        </div>
-        <div class="field">
-          <label for="f-birth">생년월일</label>
-          <input id="f-birth" data-info="birth" type="text" inputmode="numeric" placeholder="1987-10-30">
-        </div>
         <div class="field wide">
-          <label>성별</label>
-          <div class="seg">
-            <label class="segopt"><input type="radio" name="sex" value="남" data-info="sex"><span>남</span></label>
-            <label class="segopt"><input type="radio" name="sex" value="여" data-info="sex"><span>여</span></label>
-          </div>
-        </div>
-        <div class="field wide">
-          <label for="f-tel">연락처</label>
-          <input id="f-tel" data-info="tel" type="tel" inputmode="tel" placeholder="010-0000-0000">
-        </div>
-        <div class="field wide">
-          <label for="f-body">키 / 체중</label>
-          <input id="f-body" data-info="body" type="text" placeholder="165cm / 55kg">
+          <label for="f-name">이름 (또는 닉네임)</label>
+          <input id="f-name" data-info="name" type="text" placeholder="예: 민지" autocomplete="nickname" maxlength="20" enterkeyhint="go">
         </div>
       </div>
       <div class="start-wrap">
         <button class="btn" id="start">건강체크 시작하기 →</button>
-        <p class="hintline">성명 · 성별 · 연락처는 상담 접수를 위해 필요해요.</p>
+        <p class="hintline">이름만 있으면 돼요. 연락처는 결과를 본 뒤 원하실 때만 남길 수 있어요.</p>
         <p class="hintline" id="resumehint" hidden>이전에 선택한 항목이 그대로 남아 있어요.</p>
       </div>
     </div>
@@ -850,9 +850,9 @@ const info = f => store.get(IKEY(f)) || "";
 if(selected.size > 0) $("resumehint").hidden = false;
 
 /* ═══════ 필수 정보 확인 ═══════
-   구글 폼이 필수로 받는 3개(성명·성별·연락처)가 비어 있으면 폼이 응답을
-   받아주지 않으므로, 전송 전에 여기서 먼저 채우게 한다. */
-const REQ = [["name","성명"],["sex","성별"],["tel","연락처"]];
+   첫 화면에서 받는 값은 이름(닉네임) 하나뿐이다. 생년월일·성별·연락처·키/체중은
+   폼에서도 선택 항목이라, 이름만 적고 설문을 마쳐도 응답이 그대로 접수된다. */
+const REQ = [["name","이름"]];
 const fieldEl = f => document.querySelector(`[data-info="${f}"]`);
 
 function clearErr(f){
@@ -926,13 +926,13 @@ function paintSubmit(){
   el.hidden = false;
   if(submitState === "sending"){
     el.className = "sendline";
-    el.innerHTML = `<span class="spin" aria-hidden="true"></span>결과를 담당자에게 보내는 중…`;
+    el.innerHTML = `<span class="spin" aria-hidden="true"></span>결과를 저장하는 중…`;
   }else if(submitState === "done"){
     el.className = "sendline ok";
-    el.innerHTML = `<b>✅ 접수 완료</b> 결과가 담당자에게 전달됐어요.`;
+    el.innerHTML = `<b>✅ 결과가 저장됐어요</b> 담당자도 같은 결과를 볼 수 있어요.`;
   }else{
     el.className = "sendline bad";
-    el.innerHTML = `<b>⚠️ 자동 전송이 안 됐어요</b> <button class="linkbtn" id="resend">다시 보내기</button>`;
+    el.innerHTML = `<b>⚠️ 결과 저장이 안 됐어요</b> <button class="linkbtn" id="resend">다시 보내기</button>`;
     const rs = el.querySelector("#resend");
     if(rs) rs.onclick = ()=>{ submitState = "idle"; submitToForm(); };
   }
@@ -951,6 +951,69 @@ function submitToForm(){
   }catch(e){
     submitState = "fail";
     paintSubmit();
+  }
+}
+
+/* ═══════ 1:1 상담 신청 (결과 화면 맨 아래 · 선택) ═══════
+   결과를 다 본 뒤 원하는 사람만 연락처를 남긴다. 구글 폼은 이미 보낸 응답을
+   고칠 수 없어서, 시트에는 같은 분의 응답이 '이름 (상담 신청)' 행으로 한 줄 더
+   남고 그 줄에 연락처가 들어간다. 첫 응답은 결과가 뜰 때 이미 저장돼 있다. */
+let consultState = "idle";
+
+function consultBody(){
+  const p = new URLSearchParams();
+  const input = $("c-contact");
+  const contact = input ? input.value.trim() : "";
+  const nm = info("name").trim() || "이름 미입력";
+  p.append("entry." + ENTRY_INFO.name, nm + " (상담 신청)");
+  if(contact) p.append("entry." + ENTRY_INFO.tel, contact);
+  ITEMS.forEach(([n,,areas])=>{
+    if(!selected.has(n)) return;
+    areas.forEach(a => p.append("entry." + ENTRY_Q[n - 1], a));
+  });
+  return p;
+}
+
+function paintConsult(){
+  const el = $("consultstate"), btn = $("consultsend"), input = $("c-contact");
+  if(!el) return;
+  if(consultState === "idle"){ el.hidden = true; return; }
+  el.hidden = false;
+  if(consultState === "sending"){
+    el.className = "sendline";
+    el.innerHTML = `<span class="spin" aria-hidden="true"></span>상담 신청을 보내는 중…`;
+  }else if(consultState === "done"){
+    el.className = "sendline ok";
+    el.innerHTML = `<b>✅ 상담 신청 접수</b> 남겨주신 연락처로 담당자가 연락드릴게요.`;
+    if(btn) btn.hidden = true;
+    if(input) input.disabled = true;
+  }else{
+    el.className = "sendline bad";
+    el.innerHTML = `<b>⚠️ 전송이 안 됐어요</b> <button class="linkbtn" id="consultretry">다시 보내기</button>`;
+    const rs = el.querySelector("#consultretry");
+    if(rs) rs.onclick = ()=>{ consultState = "idle"; submitConsult(); };
+  }
+}
+
+function submitConsult(){
+  if(consultState === "sending" || consultState === "done") return;
+  const input = $("c-contact");
+  const contact = input ? input.value.trim() : "";
+  if(!contact){
+    if(input){ input.classList.add("err"); try{ input.focus(); }catch(e){} }
+    toast("연락처(휴대폰 번호 또는 카톡ID)를 적어 주세요.");
+    return;
+  }
+  if(input) input.classList.remove("err");
+  consultState = "sending";
+  paintConsult();
+  try{
+    fetch(FORM_POST, { method:"POST", mode:"no-cors", body: consultBody(), keepalive: true })
+      .then(()=>{ consultState = "done"; paintConsult(); })
+      .catch(()=>{ consultState = "fail"; paintConsult(); });
+  }catch(e){
+    consultState = "fail";
+    paintConsult();
   }
 }
 
@@ -1044,7 +1107,7 @@ function renderResult(){
     <section class="card score-card">
       <div class="who">
         <b>${esc(name)}</b>
-        <span>${metaBits.length ? esc(metaBits.join(" · ")) : "정보 미입력"}</span>
+        ${metaBits.length ? `<span>${esc(metaBits.join(" · "))}</span>` : ""}
         <span class="date">${stamp}</span>
       </div>
       <div class="score-row">
@@ -1090,11 +1153,23 @@ function renderResult(){
       ${planHtml}
     </section>
 
+    <section class="card consult" style="margin-top:14px">
+      <div class="sec"><h2>내 결과 1:1 맞춤 해석 · 식단 가이드</h2><span>Optional</span></div>
+      <p class="consult-lede">결과는 위에서 다 확인하셨어요. 원하시면 담당자가 이 결과를 함께 보며<br>영역별 해석과 식단 가이드를 1:1로 정리해 드립니다.</p>
+      <div class="consult-field">
+        <label for="c-contact">연락처 <span>휴대폰 번호 또는 카카오톡 ID · 선택</span></label>
+        <input id="c-contact" type="text" inputmode="text" autocomplete="off" placeholder="010-0000-0000 또는 카톡ID">
+      </div>
+      <button class="btn" id="consultsend">상담 신청하고 맞춤 해석 받기</button>
+      <div class="sendline" id="consultstate" hidden></div>
+      <p class="consult-alt">연락처를 남기지 않아도 괜찮아요. 결과는 그대로 보실 수 있고,<br>궁금한 점은 아래 카톡으로 바로 물어보셔도 됩니다.</p>
+      <a class="btn ghost" href="${KAKAO}" target="_blank" rel="noopener" id="kakaobtn">💬 헬시어라운드 1:1 카톡 상담하기</a>
+      <p class="note-s">카카오톡 앱이 열리면 <b>헬시어라운드와 1:1 대화</b>가 바로 연결됩니다.<br>결과를 함께 보면서 상담받을 수 있어요.</p>
+    </section>
+
     <section class="card" style="margin-top:14px">
       <div class="actions">
         <div class="sendline" id="sendstate" hidden></div>
-        <a class="btn" href="${KAKAO}" target="_blank" rel="noopener">💬 헬시어라운드 1:1 카톡 상담하기</a>
-        <p class="note-s">카카오톡 앱이 열리면 <b>헬시어라운드와 1:1 대화</b>가 바로 연결됩니다.<br>결과를 함께 보면서 상담받을 수 있어요.</p>
         <button class="btn ghost" id="copy">📋 내 결과 복사해서 카톡에 붙여넣기</button>
         <div id="copybox" hidden>
           <p class="copyhint">아래 문구를 길게 눌러 전체 선택 → 복사한 뒤 카톡에 붙여넣으세요.</p>
@@ -1105,7 +1180,7 @@ function renderResult(){
       </div>
     </section>
 
-    <p class="foot">입력하신 정보는 상담 접수를 위해 헬시어라운드로 전달되며,<br>이 기기에는 저장되지 않습니다.<br>본 결과는 생활습관 참고용이며 의학적 진단이 아닙니다.<br>USANA 제품은 의약품이 아닙니다.</p>`;
+    <p class="foot">이름은 결과 표시에만 쓰이고, 연락처를 남기신 경우에만 상담 접수를 위해<br>헬시어라운드로 전달됩니다. 이 기기에는 저장되지 않습니다.<br>본 결과는 생활습관 참고용이며 의학적 진단이 아닙니다.<br>USANA 제품은 의약품이 아닙니다.</p>`;
 
   document.body.classList.add("in-result");
   show("result");
@@ -1129,10 +1204,19 @@ function renderResult(){
     renderStep(); show("quiz"); updateProgress();
   };
 
+  /* 상담 신청(선택) 배선 */
+  consultState = "idle";
+  paintConsult();
+  const cInput = $("c-contact");
+  if(cInput) cInput.addEventListener("input", ()=> cInput.classList.remove("err"));
+  const cBtn = $("consultsend");
+  if(cBtn) cBtn.onclick = submitConsult;
+
   $("restart").onclick = ()=>{
     ITEMS.forEach(([n])=>{ selected.delete(n); store.del(KEY(n)); });
     store.del(SUBFLAG);
     submitState = "idle";
+    consultState = "idle";
     step = 0;
     $("resumehint").hidden = true;
     show("intro");
