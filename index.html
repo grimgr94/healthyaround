@@ -819,10 +819,6 @@ $("next").onclick = ()=>{
     step++; renderStep(); updateProgress(); window.scrollTo(0,0);
     return;
   }
-  if(selected.size === 0){
-    toast("해당되는 항목을 하나 이상 골라 주세요.");
-    return;
-  }
   if(!checkRequired()) return;
   renderResult();
 };
