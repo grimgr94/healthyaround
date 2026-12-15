@@ -1009,7 +1009,7 @@ function submitConsult(){
   paintConsult();
   try{
     fetch(FORM_POST, { method:"POST", mode:"no-cors", body: consultBody(), keepalive: true })
-      .then(()=>{ consultState = "done"; paintConsult(); })
+      .then(()=>{ store.set("consult", "1"); consultState = "done"; paintConsult(); })
       .catch(()=>{ consultState = "fail"; paintConsult(); });
   }catch(e){
     consultState = "fail";
@@ -1205,7 +1205,7 @@ function renderResult(){
   };
 
   /* 상담 신청(선택) 배선 */
-  consultState = "idle";
+  consultState = store.get("consult") === "1" ? "done" : "idle";
   paintConsult();
   const cInput = $("c-contact");
   if(cInput) cInput.addEventListener("input", ()=> cInput.classList.remove("err"));
@@ -1215,6 +1215,7 @@ function renderResult(){
   $("restart").onclick = ()=>{
     ITEMS.forEach(([n])=>{ selected.delete(n); store.del(KEY(n)); });
     store.del(SUBFLAG);
+    store.del("consult");
     submitState = "idle";
     consultState = "idle";
     step = 0;
