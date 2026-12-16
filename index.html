@@ -388,21 +388,26 @@ h1 em{font-style:normal;color:var(--accent)}
   color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent);
 }
 .top.bad .top-chip{color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,transparent)}
-.prod{margin:7px 0 0;font-size:13px;line-height:1.55;color:var(--ink2);word-break:keep-all}
-/* 제품 추천 — 첫 제품은 필수, 나머지는 추가 선택 */
-.prod .req{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+/* 제품 추천 — 첫 제품은 필수, 나머지는 추가 선택 + 한 줄 설명 */
+.prod{margin:8px 0 0;word-break:keep-all}
+.prod .reqline{display:flex;align-items:flex-start;gap:8px}
 .prod .reqb{
-  flex:0 0 auto;font:700 9.5px/1 'JetBrains Mono',monospace;letter-spacing:.06em;
-  padding:4px 6px;border-radius:5px;background:var(--accent);color:#fff;
+  flex:0 0 auto;display:inline-flex;align-items:center;
+  font:700 9.5px/1 'JetBrains Mono',monospace;letter-spacing:.06em;
+  padding:4px 6px;border-radius:5px;background:var(--accent);color:#fff;margin-top:1px;
 }
 @media (prefers-color-scheme:dark){.prod .reqb{color:#08130f}}
-.prod .req > b{font-size:14px;color:var(--ink)}
-.prod .alt{display:block;margin-top:5px;font-size:11.5px}
-.prod .alt em{
-  font:600 9.5px/1 'JetBrains Mono',monospace;font-style:normal;letter-spacing:.04em;
+.prod .reqbody{min-width:0;flex:1}
+.prod .reqbody > b{display:block;font-size:14.5px;line-height:1.35;color:var(--ink)}
+.prod .why{display:block;margin-top:2px;font-size:12.5px;line-height:1.5;color:var(--ink2);word-break:keep-all}
+.prod .altblock{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)}
+.prod .altlabel{
+  display:inline-block;font:600 9.5px/1 'JetBrains Mono',monospace;letter-spacing:.04em;
   padding:3px 5px;border-radius:4px;border:1px solid var(--line);color:var(--ink2);
-  margin-right:6px;
 }
+.prod .alts{list-style:none;margin:7px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
+.prod .alts li{font-size:12px;line-height:1.5;color:var(--ink2);word-break:keep-all}
+.prod .alts li b{font-size:12.5px;font-weight:700;color:var(--ink);margin-right:5px}
 .prodkey{margin:11px 0 0;font-size:11px;line-height:1.6;color:var(--ink2);word-break:keep-all}
 .prodkey b{color:var(--ink);font-weight:700}
 .allgood{
@@ -421,6 +426,67 @@ h1 em{font-style:normal;color:var(--accent)}
   font-size:12.5px;font-weight:600;padding:7px 10px;border-radius:99px;
   background:var(--accent-soft);color:var(--accent-ink);
 }
+
+/* ── 맞춤 리셋 플랜 · 유지·예방 ───────────── */
+.reset{border-color:color-mix(in srgb,var(--accent) 34%,var(--line))}
+.reset .sec{margin-bottom:10px}
+.reset .sec h2,.keep .sec h2{word-break:keep-all}
+.reset-track{
+  display:inline-flex;align-items:center;
+  font:700 11px/1 'JetBrains Mono',monospace;letter-spacing:.01em;
+  color:var(--accent-ink);background:var(--accent-soft);
+  padding:7px 10px;border-radius:99px;
+}
+.reset-lede{margin:11px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink);word-break:keep-all}
+.reset-block{margin-top:14px;padding-top:13px;border-top:1px dashed var(--line)}
+.rb-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px}
+.rb-head h3{margin:0;font-size:13.5px;font-weight:700;color:var(--ink)}
+.rb-head > span{
+  flex:0 0 auto;font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.05em;
+  color:var(--accent);background:var(--accent-soft);padding:4px 6px;border-radius:5px;
+}
+.rg + .rg{margin-top:10px}
+.rg-label{
+  display:inline-block;margin-bottom:5px;font-size:11px;font-weight:700;
+  color:var(--accent-ink);background:var(--accent-soft);padding:4px 8px;border-radius:6px;
+}
+.rst-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.rst-list li{font-size:12px;line-height:1.5;color:var(--ink2);word-break:keep-all}
+.rst-list li b{font-size:12.5px;font-weight:700;color:var(--ink);margin-right:5px}
+.packbox{
+  background:color-mix(in srgb,var(--accent) 7%,var(--surface2));
+  border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));
+  border-radius:14px;padding:13px;
+}
+.pack-head{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:7px}
+.pack-name{
+  font-family:Hahmlet,serif;font-size:16px;font-weight:600;color:var(--accent-ink);
+  background:var(--accent-soft);padding:5px 9px;border-radius:8px;
+}
+.pack-areas{font-size:11px;color:var(--ink2)}
+.pack-why{margin:0 0 9px;font-size:12px;line-height:1.55;color:var(--ink2);word-break:keep-all}
+.opt-extra{margin:9px 0 0;padding-top:8px;border-top:1px dashed var(--line);font-size:11.5px;line-height:1.6;color:var(--ink2);word-break:keep-all}
+.opt-extra b{color:var(--ink);font-weight:700}
+.opt-extra .oe-label{
+  display:inline-block;margin-right:4px;font-size:10px;letter-spacing:.02em;
+  color:var(--accent-ink);background:var(--accent-soft);padding:3px 5px;border-radius:4px;
+}
+.rf{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.rf li{padding:9px 11px;border-radius:12px;background:var(--surface2)}
+.rf-tag{
+  display:inline-block;margin-bottom:4px;font:700 10px/1.3 'JetBrains Mono',monospace;
+  color:var(--accent-ink);background:var(--accent-soft);padding:4px 6px;border-radius:5px;
+}
+.rf li b{display:block;font-size:12.5px;line-height:1.4;color:var(--ink)}
+.rf li em{display:block;margin-top:1px;font-style:normal;font-size:11.5px;line-height:1.45;color:var(--ink2);word-break:keep-all}
+.reset-tip{margin:10px 0 0;font-size:11.5px;line-height:1.55;color:var(--ink2);word-break:keep-all}
+.keep-lede{margin:-4px 0 12px;font-size:13.5px;line-height:1.6;color:var(--ink);word-break:keep-all}
+.plan-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.plan-list li{font-size:12px;line-height:1.5;color:var(--ink2);word-break:keep-all}
+.plan-list li b{font-size:12.5px;font-weight:700;color:var(--ink);margin-right:5px}
+.shop{border-color:color-mix(in srgb,var(--accent) 34%,var(--line))}
+.shop-lede{margin:0 0 11px;font-size:13px;line-height:1.55;color:var(--ink2);text-align:center;word-break:keep-all}
+.consult .btn{font-size:14.5px;line-height:1.45;padding:15px 16px;text-wrap:balance}
 
 .actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
 .actions .note-s{margin:0 0 0;font-size:11.5px;color:var(--ink2);line-height:1.55;text-align:center}
@@ -628,6 +694,50 @@ const AREAS = [
 const TOTAL_PLAN = ["헬스팩","셀센셜즈","바이오메가"];
 const KAKAO = "https://open.kakao.com/o/shcCOX0i";
 const MALL = "https://www.usana.com/r/healthyaround";
+
+/* ═══════ 제품 한 줄 설명 ═══════
+   유사나 단가표의 공식 설명(검정 글씨)과 기능성·영양소·생활습관 표현만 쓴다.
+   질병명·치료 표현은 넣지 않는다. */
+const PRODUCTS = {
+  "헬스팩":        {n:"헬스팩", d:"30가지 비타민·미네랄·항산화 성분을 한 포로 챙기는 기초 영양"},
+  "셀센셜즈":      {n:"셀센셜즈", d:"비타민·미네랄을 한 세트로 챙기는 현대인의 기초 영양"},
+  "바이오메가":    {n:"바이오메가", d:"혈중 중성지질·혈행 개선과 건조한 눈 건강을 돕는 오메가-3"},
+  "프로글루카뮨":  {n:"프로글루카뮨", d:"아연·버섯·효모 추출물로 환절기·지친 날의 면역 기능 지원"},
+  "프로글루카뮨(아연)": {n:"프로글루카뮨", d:"아연·버섯·효모 추출물로 환절기·지친 날의 면역 기능 지원"},
+  "부스터C600":    {n:"부스터 C 600", d:"비타민C·아연 조합의 일상 항산화·면역 케어"},
+  "코퀴논30":      {n:"코퀴논 30", d:"코엔자임 Q10으로 항산화와 활력·혈압 조절 지원"},
+  "써큘레이트":    {n:"써큘레이트 플러스", d:"L-아르기닌과 포도씨추출물로 원활한 혈행과 활력 보충"},
+  "유기농곡물효소": {n:"유기농 곡물 효소", d:"20가지 이상 유기농 곡물·채소·과일 발효로 식후 소화와 영양 흡수 도움"},
+  "알로엔즈":      {n:"알로엔즈 플러스", d:"알로에베라 다당체로 장·피부·면역 3가지 동시 케어"},
+  "프로바이오틱":  {n:"프로바이오틱", d:"100억 마리 유산균으로 장내 유익균 증식과 편안한 배변 활동"},
+  "화이버지":      {n:"화이버지", d:"차전자피 식이섬유 3.3g으로 원활한 배변과 식후 가벼움 관리"},
+  "화이버지 플러스": {n:"화이버지 플러스", d:"차전자피 식이섬유 3.3g으로 원활한 배변과 식후 가벼움 관리"},
+  "FOS":           {n:"에프오에스 액티브", d:"프락토올리고당 5g으로 장내 유익균의 먹이를 채워주는 프리바이오틱스"},
+  "헤파실":        {n:"헤파실 플러스", d:"밀크씨슬 추출물·비오틴으로 간 건강과 지친 에너지 대사 지원"},
+  "뉴트리밀":      {n:"뉴트리밀", d:"단백질 15g과 균형 잡힌 영양으로 바쁜 날 가볍게 챙기는 한 끼"},
+  "허브티믹스":    {n:"허브 티 믹스", d:"페퍼민트·허브 블렌딩으로 수분 보충과 개운한 하루 루틴"},
+  "마그네칼D":     {n:"마그네칼 D", d:"마그네슘·칼슘·비타민D 배합으로 신경·근육 이완과 뼈 건강"},
+  "비타민D":       {n:"비타민 D", d:"햇빛 부족한 현대인의 뼈 형성과 골다공증 위험 감소 지원"},
+  "이소플라본":    {n:"이소플라본 플러스", d:"대두 이소플라본으로 여성의 건강한 리듬과 뼈 건강 관리"},
+  "프로글루코사민": {n:"프로코사 글루코사민", d:"식물성 글루코사민으로 관절·연골 건강 케어"},
+  "글루코사민":    {n:"프로코사 글루코사민", d:"식물성 글루코사민으로 관절·연골 건강 케어"},
+  "비전엑스 디에스": {n:"비전엑스 디에스", d:"루테인·베타카로틴·아연으로 지친 눈과 항산화 케어"},
+  "프로후라바놀":  {n:"프로후라바놀 C300", d:"비타민C와 포도씨추출물 조합의 집중 항산화"},
+  "메타블리즘":    {n:"메타볼리즘 플러스", d:"녹차추출물(카테킨)로 체지방 감소와 활력 대사 지원"},
+  "폴리C":         {n:"폴리 C", d:"복합 비타민C로 지속성 높은 항산화와 결합조직 건강"},
+  "E프라임":       {n:"E-프라임", d:"비타민E로 세포막 보호와 항산화 케어"},
+  "브레인PS":      {n:"브레인PS", d:"포스파티딜세린으로 집중력·기억력 관리에 도움을 주는 뇌 영양"},
+  "코어아미노드링크": {n:"코어 아미노 드링크", d:"근육 단백질 합성과 빠른 회복을 돕는 9가지 필수 아미노산 배합 단백질 음료"},
+  "팔메토":        {n:"팔메토", d:"팔메토 열매 추출물로 활력과 건강한 리듬 관리"},
+  "마린콜라겐":    {n:"마린콜라겐", d:"저분자 마린콜라겐으로 피부 탄력과 수분 보충에 도움"},
+  "셀라비브":      {n:"셀라비브", d:"보습·탄력·피부 장벽을 챙기는 데일리 스킨케어 라인"}
+};
+const prodOf = raw => {
+  const s = String(raw).trim();
+  if(PRODUCTS[s]) return PRODUCTS[s];
+  const base = s.replace(/\s*\(.*?\)\s*$/, "");
+  return PRODUCTS[base] || {n:s, d:""};
+};
 const PER_STEP = 5;
 const STEP_COUNT = ITEMS.length / PER_STEP;
 
@@ -727,14 +837,139 @@ function esc(s){
   return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
-/* 영역 제품 추천: products[0] = 필수, 나머지 = 추가 선택 */
+/* 영역 제품 추천: products[0] = 필수, 나머지 = 추가 선택 (각 제품에 한 줄 설명) */
 function productHtml(a){
-  const req = a.products[0];
-  const rest = a.products.slice(1);
-  return `<p class="prod">
-          <span class="req"><span class="reqb">★ 필수</span><b>${esc(req)}</b></span>
-          ${rest.length ? `<span class="alt"><em>추가 선택</em>${rest.map(esc).join(" · ")}</span>` : ""}
-        </p>`;
+  const req = prodOf(a.products[0]);
+  const rest = a.products.slice(1).map(prodOf);
+  return `<div class="prod">
+          <div class="reqline">
+            <span class="reqb">★ 필수</span>
+            <div class="reqbody"><b>${esc(req.n)}</b>${req.d ? `<span class="why">${esc(req.d)}</span>` : ""}</div>
+          </div>
+          ${rest.length ? `<div class="altblock">
+            <span class="altlabel">추가 선택</span>
+            <ul class="alts">${rest.map(p=>`<li><b>${esc(p.n)}</b>${p.d ? `<span>${esc(p.d)}</span>` : ""}</li>`).join("")}</ul>
+          </div>` : ""}
+        </div>`;
+}
+
+/* ═══════ 맞춤 리셋 플랜 (USANA 리셋 프로그램 구조) ═══════
+   기본 리셋 최소 구성 + 결과에 맞는 추천 팩 + 3단계 흐름.
+   질병명·과대표현 대신 비우기·채우기, 순환·배변·기초 영양 표현만 쓴다. */
+const RESET_CORE = [
+  {label:"기본 영양 채우기", items:["뉴트리밀","헬스팩","바이오메가","프로후라바놀"]},
+  {label:"장내 비우기 · 소화", items:["프로바이오틱","화이버지 플러스","유기농곡물효소","알로엔즈"]}
+];
+const RESET_FLOW = [
+  {tag:"1단계 · 5~7일", title:"집중 리셋", desc:"뉴트리밀 하루 3끼 + 기본 리셋 구성을 가볍게 시작"},
+  {tag:"2단계", title:"체지방 관리", desc:"뉴트리밀 하루 2끼 + 건강한 일반식 1끼, 기본 리셋 구성은 계속"},
+  {tag:"3단계 · 1달", title:"일상 유지", desc:"뉴트리밀 하루 1끼 + 일반식 2끼, 좋은 습관으로 유지"}
+];
+const PACKS = {
+  liver: {name:"간건강 팩", items:["헬스팩","바이오메가","헤파실"],
+          why:"호르몬(F)·피로/소화(C)·장관(D) 영역이 높게 나온 경우에 맞춘 구성이에요. 기본 리셋에 더해 간 건강과 에너지 대사를 함께 챙겨요."},
+  circ: {name:"혈행·활력 팩", items:["헬스팩","바이오메가","코퀴논30"],
+         why:"순환(B) 영역이 경계·불량 상위에 포함된 경우에 맞춘 구성이에요. 기본 리셋에 더해 원활한 혈행과 활력 관리를 챙겨요."},
+  energy: {name:"에너지 부스터팩", items:["헬스팩","바이오메가","프로후라바놀"],
+           why:"면역(A)·뇌신경(E)·피부(J) 등 전반적인 활력과 면역·항산화 관리가 필요한 경우에 맞춘 구성이에요."}
+};
+const PACK_RULES = [
+  {key:"liver", areas:["F","C","D"]},
+  {key:"circ", areas:["B"]},
+  {key:"energy", areas:["A","E","J","G","H","I"]}
+];
+function pickPack(tops){
+  let best = null;
+  if(!tops.length) return null;
+  PACK_RULES.forEach(rule=>{
+    const hits = tops.filter(t => rule.areas.includes(t.k));
+    if(!hits.length) return;
+    const score = hits.length;
+    const bestRank = Math.min.apply(null, hits.map(h => tops.indexOf(h)));
+    if(!best || score > best.score || (score === best.score && bestRank < best.bestRank)){
+      best = Object.assign({}, PACKS[rule.key], {key:rule.key, hitNames:hits.map(h=>h.name), score:score, bestRank:bestRank});
+    }
+  });
+  return best;
+}
+function extraOptions(attention, plain){
+  const has = k => attention.some(a=>a.k === k);
+  const opts = [];
+  if(has("A")) opts.push({raw:"프로글루카뮨", text:"면역·회복 관리가 크면"});
+  if(has("I")) opts.push({raw:"프로글루코사민", text:"관절·뼈(골격)가 높으면"});
+  if(has("F")) opts.push({raw:"이소플라본", text:"여성 리듬이 고민이면"});
+  if(!opts.length){
+    opts.push({raw:"프로글루카뮨", text:"면역·회복은"});
+    opts.push({raw:"프로글루코사민", text:"관절·뼈는"});
+    opts.push({raw:"이소플라본", text:"여성 리듬은"});
+  }
+  return opts.map(o=>{
+    const n = prodOf(o.raw).n;
+    return plain ? `${o.text} ${n}` : `${o.text} <b>${esc(n)}</b>`;
+  }).join(" · ");
+}
+
+function resetCardHtml(tops, attention){
+  const coreHtml = RESET_CORE.map(g=>{
+    const items = g.items.map(raw=>{
+      const p = prodOf(raw);
+      return `<li><b>${esc(p.n)}</b>${p.d ? `<span>${esc(p.d)}</span>` : ""}</li>`;
+    }).join("");
+    return `<div class="rg"><span class="rg-label">${esc(g.label)}</span><ul class="rst-list">${items}</ul></div>`;
+  }).join("");
+
+  const pk = pickPack(tops);
+  let packHtml = "";
+  if(pk){
+    const items = pk.items.map(raw=>{
+      const p = prodOf(raw);
+      return `<li><b>${esc(p.n)}</b>${p.d ? `<span>${esc(p.d)}</span>` : ""}</li>`;
+    }).join("");
+    packHtml = `<div class="reset-block packbox">
+        <div class="rb-head"><h3>내 결과 맞춤 추천 팩</h3><span>Pack</span></div>
+        <div class="pack-head"><span class="pack-name">${esc(pk.name)}</span><span class="pack-areas">${esc(pk.hitNames.join(" · "))} 영역 기준</span></div>
+        <p class="pack-why">${esc(pk.why)}</p>
+        <ul class="rst-list">${items}</ul>
+        <p class="opt-extra"><b class="oe-label">추가 맞춤 옵션</b> ${extraOptions(attention)}</p>
+      </div>`;
+  }
+
+  const flowHtml = RESET_FLOW.map(s=>`
+      <li><span class="rf-tag">${esc(s.tag)}</span><b>${esc(s.title)}</b><em>${esc(s.desc)}</em></li>`).join("");
+
+  return `<section class="card reset" style="margin-top:14px">
+      <div class="sec"><h2>지금 내 몸에 필요한 맞춤 리셋 플랜</h2><span>Reset</span></div>
+      <span class="reset-track">5~7일 집중 리셋 → 체지방 관리 → 1달 유지</span>
+      <p class="reset-lede">소화 모드를 줄이고 비우기·채우기 모드를 늘리는 5~7일 집중 리셋으로 몸의 기본값을 되돌리고, 체지방 관리와 1달 유지 단계로 이어가는 루틴이에요.</p>
+      <div class="reset-block">
+        <div class="rb-head"><h3>기본 리셋 최소 구성</h3><span>Essential</span></div>
+        ${coreHtml}
+      </div>
+      ${packHtml}
+      <div class="reset-block">
+        <div class="rb-head"><h3>리셋 3단계</h3><span>Flow</span></div>
+        <ol class="rf">${flowHtml}</ol>
+        <p class="reset-tip">세 단계 모두 규칙적인 식사 시간, 충분한 수면(12~6시 취침), 굶지 않기와 물 충분히 마시기를 함께 챙겨 주세요.</p>
+      </div>
+    </section>`;
+}
+
+function keepCardHtml(attention){
+  const msg = attention.length
+    ? "경계 이상 영역이 1개 보여요. 지금의 좋은 습관은 유지하고, 그 영역만 가볍게 챙겨 주세요."
+    : "기초 영양은 매일 빠지지 않고 챙겨 주세요. 지금의 루틴을 그대로 이어가면 충분합니다.";
+  const items = TOTAL_PLAN.map(raw=>{
+    const p = prodOf(raw);
+    return `<li><b>${esc(p.n)}</b>${p.d ? `<span>${esc(p.d)}</span>` : ""}</li>`;
+  }).join("");
+  return `<section class="card keep" style="margin-top:14px">
+      <div class="sec"><h2>유지 · 예방 루틴</h2><span>Keep</span></div>
+      <p class="keep-lede">${esc(msg)}</p>
+      <div class="plan">
+        <h3>기본 종합대책</h3>
+        <ul class="plan-list">${items}</ul>
+      </div>
+    </section>`;
 }
 
 /* ═══════ 문항 렌더 ═══════ */
@@ -1086,10 +1321,8 @@ function renderResult(){
         </div>`).join("")}</div>`
     : `<div class="allgood">경계 이상인 영역이 없습니다.<br>지금의 루틴을 유지하면서 예방 관리에 집중하세요.</div>`;
 
-  const planHtml = `<div class="plan">
-      <h3>기본 종합대책</h3>
-      <div class="pchips">${TOTAL_PLAN.map(p=>`<span>${p}</span>`).join("")}</div>
-    </div>`;
+  const resetPlan = attention.length >= 2 ? pickPack(tops) : null;
+  const planHtml = attention.length >= 2 ? resetCardHtml(tops, attention) : keepCardHtml(attention);
 
   const R = 52, C = 2 * Math.PI * R;
   const ringOffset = (C * (1 - Math.min(1, total / ITEMS.length))).toFixed(1);
@@ -1145,21 +1378,27 @@ function renderResult(){
     <section class="card" style="margin-top:14px">
       <div class="sec"><h2>집중 관리 TOP 3</h2><span>${tops.length ? tops.length + "개 영역" : "—"}</span></div>
       ${topsHtml}
-      <p class="prodkey"><b>★ 필수</b> 그 영역에서 먼저 챙길 제품 · <b>추가 선택</b> 은 함께 보면 좋은 제품</p>
-      ${planHtml}
+      ${tops.length ? `<p class="prodkey"><b>★ 필수</b> 그 영역에서 먼저 챙길 제품 · <b>추가 선택</b> 은 함께 보면 좋은 제품</p>` : ""}
+    </section>
+
+    ${planHtml}
+
+    <section class="card shop" style="margin-top:14px">
+      <p class="shop-lede">${attention.length >= 2 ? "맞춤 리셋 플랜 구성을 공식몰에서 바로 확인해 보세요." : "매일 챙기는 기초 영양을 공식몰에서 바로 만나 보세요."}</p>
+      <a class="btn" href="${MALL}" target="_blank" rel="noopener" id="mallbtn">🛒 헬시어라운드 공식몰에서 제품 보기</a>
     </section>
 
     <section class="card consult" style="margin-top:14px">
-      <div class="sec"><h2>내 결과 1:1 맞춤 해석 · 식단 가이드</h2><span>Optional</span></div>
-      <p class="consult-lede">결과는 위에서 다 확인하셨어요. 원하시면 담당자가 이 결과를 함께 보며<br>영역별 해석과 식단 가이드를 1:1로 정리해 드립니다.</p>
+      <div class="sec"><h2>1:1 맞춤 리셋 플랜 · 식단 가이드</h2><span>Optional</span></div>
+      <p class="consult-lede">내 결과에 딱 맞는 1~2주 리셋 구성과 섭취 순서만 가볍게 정리해 드려요.<br>연락처를 남기시면 담당자가 결과지를 함께 보며 1:1로 안내해 드립니다.</p>
       <div class="consult-field">
         <label for="c-contact">연락처 <span>휴대폰 번호 또는 카카오톡 ID · 선택</span></label>
         <input id="c-contact" type="text" inputmode="text" autocomplete="off" placeholder="010-0000-0000 또는 카톡ID">
       </div>
-      <button class="btn" id="consultsend">상담 신청하고 맞춤 해석 받기</button>
+      <button class="btn" id="consultsend">내 결과 맞춤 리셋 플랜(구성·먹는 법) 받아보기</button>
       <div class="sendline" id="consultstate" hidden></div>
       <p class="consult-alt">연락처를 남기지 않아도 괜찮아요. 결과는 그대로 보실 수 있고,<br>궁금한 점은 아래 카톡으로 바로 물어보셔도 됩니다.</p>
-      <a class="btn ghost" href="${KAKAO}" target="_blank" rel="noopener" id="kakaobtn">💬 헬시어라운드 1:1 카톡 상담하기</a>
+      <a class="btn ghost" href="${KAKAO}" target="_blank" rel="noopener" id="kakaobtn">💬 1:1 카톡으로 내 리셋 조합 물어보기</a>
       <p class="note-s">카카오톡 앱이 열리면 <b>헬시어라운드와 1:1 대화</b>가 바로 연결됩니다.<br>결과를 함께 보면서 상담받을 수 있어요.</p>
     </section>
 
@@ -1171,7 +1410,6 @@ function renderResult(){
           <p class="copyhint">아래 문구를 길게 눌러 전체 선택 → 복사한 뒤 카톡에 붙여넣으세요.</p>
           <textarea id="copyarea" readonly rows="16" spellcheck="false"></textarea>
         </div>
-        <a class="btn ghost" href="${MALL}" target="_blank" rel="noopener">🛒 헬시어라운드 공식몰에서 제품 보기</a>
         <button class="btn dashed" id="restart">🔄 처음부터 다시하기</button>
       </div>
     </section>
@@ -1221,7 +1459,7 @@ function renderResult(){
   };
 
   $("copy").onclick = ()=>{
-    const text = resultText(data, total, bandName, name, metaBits, stamp, attention);
+    const text = resultText(data, total, bandName, name, metaBits, stamp, attention, tops);
     const box = $("copybox"), area = $("copyarea");
     area.value = text;
     box.hidden = false;
@@ -1241,7 +1479,7 @@ function renderResult(){
   window.scrollTo(0,0);
 }
 
-function resultText(data, total, bandName, name, metaBits, stamp, attention){
+function resultText(data, total, bandName, name, metaBits, stamp, attention, tops){
   const lines = [];
   lines.push("[라이프스타일 건강체크 결과]");
   lines.push(`성명: ${name}${metaBits.length ? " (" + metaBits.join(" · ") + ")" : ""}`);
@@ -1256,15 +1494,36 @@ function resultText(data, total, bandName, name, metaBits, stamp, attention){
   if(attention.length){
     lines.push("▍집중 관리 TOP 3");
     attention.slice(0,3).forEach((a,i)=>{
+      const rq = prodOf(a.products[0]);
       lines.push(`${i+1}. ${a.k} ${a.name} (${a.score}점 · ${a.verdict})`);
-      lines.push(`   ★ 필수 — ${a.products[0]}`);
-      if(a.products.length > 1) lines.push(`   추가 선택 — ${a.products.slice(1).join(", ")}`);
+      lines.push(`   ★ 필수 — ${rq.n}${rq.d ? " · " + rq.d : ""}`);
+      if(a.products.length > 1) lines.push(`   추가 선택 — ${a.products.slice(1).map(raw=>prodOf(raw).n).join(", ")}`);
     });
   }else{
     lines.push("▍집중 관리 TOP 3: 경계 이상 영역 없음");
   }
   lines.push("");
-  lines.push(`▍기본 종합대책: ${TOTAL_PLAN.join(" · ")}`);
+  if(attention.length >= 2){
+    const pk = pickPack(tops);
+    lines.push("▍지금 내 몸에 필요한 맞춤 리셋 플랜");
+    lines.push("5~7일 집중 리셋 → 체지방 관리 → 1달 유지");
+    lines.push("소화 모드를 줄이고 비우기·채우기 모드를 늘리는 5~7일 집중 리셋으로 몸의 기본값을 되돌리고, 체지방 관리와 1달 유지 단계로 이어가는 루틴이에요.");
+    lines.push("· 기본 리셋 최소 구성");
+    RESET_CORE.forEach(g=>{
+      lines.push(`  [${g.label}] ${g.items.map(raw=>prodOf(raw).n).join(" · ")}`);
+    });
+    if(pk){
+      lines.push(`· 내 결과 맞춤 추천 팩: ${pk.name}${pk.hitNames.length ? " (" + pk.hitNames.join(" · ") + " 영역 기준)" : ""}`);
+      lines.push(`  구성: ${pk.items.map(raw=>prodOf(raw).n).join(" + ")}`);
+      lines.push(`  ${pk.why}`);
+      lines.push(`  추가 맞춤 옵션: ${extraOptions(attention, true)}`);
+    }
+    lines.push("· 리셋 3단계");
+    RESET_FLOW.forEach(s=> lines.push(`  ${s.tag} ${s.title} — ${s.desc}`));
+    lines.push("  규칙적인 식사 시간, 충분한 수면(12~6시 취침), 굶지 않기와 물 충분히 마시기를 함께 챙겨 주세요.");
+  }else{
+    lines.push(`▍유지 · 예방 기본 종합대책: ${TOTAL_PLAN.map(raw=>prodOf(raw).n).join(" · ")}`);
+  }
   lines.push("");
   lines.push(`USANA 라이프스타일 분석 · 1:1 상담 ${KAKAO}`);
   return lines.join("\n");
