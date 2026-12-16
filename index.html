@@ -453,6 +453,21 @@ h1 em{font-style:normal;color:var(--accent)}
 .prod .alts li b{font-size:12.5px;font-weight:700;color:var(--ink);margin-right:5px}
 .prodkey{margin:11px 0 0;font-size:11px;line-height:1.6;color:var(--ink2);word-break:keep-all}
 .prodkey b{color:var(--ink);font-weight:700}
+/* 전체 10개 영역 추천 제품표 (TOP 3 카드 하단 아코디언) */
+.all10{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.all10-note{margin:0 0 9px;font-size:11px;line-height:1.55;color:var(--ink2);word-break:keep-all}
+.all10-note b{color:var(--ink);font-weight:700}
+.a10{width:100%;border-collapse:collapse;font-size:12px;line-height:1.5;word-break:keep-all}
+.a10 th,.a10 td{padding:7px 5px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.a10 thead th{padding:0 5px 6px;font-size:10px;font-weight:600;letter-spacing:.04em;color:var(--ink2)}
+.a10 tbody tr:last-child th,.a10 tbody tr:last-child td{border-bottom:none}
+.a10 tbody th{width:60px;font-weight:700;font-size:12px;color:var(--ink);white-space:nowrap}
+.a10 tbody th i{display:inline-block;margin-right:5px;padding:3px 4px;border-radius:4px;font-style:normal;font-weight:700;font-size:9.5px;line-height:1;color:var(--accent-ink);background:var(--accent-soft);vertical-align:1px}
+.a10 td{color:var(--ink2)}
+.a10 .p,.a10 .sexed{white-space:nowrap}
+.a10 .sep{opacity:.55;margin:0 1px}
+.a10 .sexed{font-weight:700;color:var(--accent-ink)}
+.a10 tr.fsex th{color:var(--accent-ink)}
 .allgood{
   padding:15px;border-radius:14px;text-align:center;
   background:var(--surface2);
@@ -914,6 +929,32 @@ function productHtml(a){
             <ul class="alts">${rest.map(p=>`<li><b>${esc(p.n)}</b>${p.d ? `<span>${esc(p.d)}</span>` : ""}</li>`).join("")}</ul>
           </div>` : ""}
         </div>`;
+}
+
+/* ═══════ 전체 10개 영역 추천 제품표 ═══════
+   원본 검사지 '분석결과 및 대책' 표(A 면역 ~ J 피부·모발)를 그대로 옮긴다.
+   F 호르몬은 성별에 맞는 제품이 달라 성별 구분을 괄호로 명확히 표시한다.
+   질병명·과대표현 없이 제품 이름만 표기한다. */
+function all10TableHtml(){
+  const label = raw => {
+    if(raw === "이소플라본") return {t:"이소플라본 플러스(여성)", sex:true};
+    if(raw === "팔메토") return {t:"팔메토(남성/26.하)", sex:true};
+    return {t:prodOf(raw).n, sex:false};
+  };
+  const rows = AREAS.map(a=>`<tr${a.k === "F" ? ' class="fsex"' : ""}>
+            <th scope="row"><i>${a.k}</i>${esc(a.name)}</th>
+            <td>${a.products.map(raw=>{ const p = label(raw); return p.sex ? `<b class="sexed">${esc(p.t)}</b>` : `<span class="p">${esc(p.t)}</span>`; }).join('<span class="sep">·</span>')}</td>
+          </tr>`).join("");
+  return `<details class="rst-more all10">
+        <summary><span>전체 10개 영역 추천 제품표 보기</span><span class="rst-more-arrow" aria-hidden="true">▾</span></summary>
+        <div class="rst-more-body">
+          <p class="all10-note">검사지의 10개 영역(A~J) 추천 제품 전체 목록이에요. <b>F 호르몬</b>처럼 성별에 맞는 제품이 다른 항목은 괄호로 성별을 함께 표시했어요.</p>
+          <table class="a10" aria-label="전체 10개 영역 추천 제품표">
+            <thead><tr><th scope="col">영역</th><th scope="col">추천 제품</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      </details>`;
 }
 
 /* ═══════ 맞춤 리셋 플랜 (USANA 리셋 프로그램 구조) ═══════
@@ -1459,6 +1500,7 @@ function renderResult(){
       <div class="sec"><h2>집중 관리 TOP 3</h2><span>${tops.length ? tops.length + "개 영역" : "—"}</span></div>
       ${topsHtml}
       ${tops.length ? `<p class="prodkey"><b>★ 필수</b> 그 영역에서 먼저 챙길 제품 · <b>추가 선택</b> 은 함께 보면 좋은 제품</p>` : ""}
+      ${all10TableHtml()}
     </section>
 
     ${planHtml}
