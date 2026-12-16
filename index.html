@@ -279,6 +279,19 @@ h1 em{font-style:normal;color:var(--accent)}
 .namecard input:focus{outline:none;background:var(--surface);border-color:var(--accent)}
 .namecard input.err{background:color-mix(in srgb,var(--bad) 9%,var(--surface2));border-color:var(--bad)}
 .namecard .nc-err{margin:7px 0 0;font-size:11.5px;font-weight:600;line-height:1.5;color:var(--bad);text-align:center;word-break:keep-all}
+/* 10단계 성별 선택 (선택 · 결과 맞춤 분기) */
+.sexfield{margin-top:12px}
+.sexlabel{display:flex;align-items:baseline;gap:6px;margin-bottom:7px;font-size:11.5px;font-weight:600;color:var(--ink2)}
+.sexlabel em{font-style:normal;font-weight:500;opacity:.75}
+.sexrow{display:flex;gap:8px}
+.sexbtn{
+  flex:1;min-width:0;font:inherit;font-size:14px;font-weight:600;line-height:1;
+  color:var(--ink2);background:var(--surface2);border:1px solid transparent;border-radius:12px;
+  padding:12px 10px;cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.sexbtn.on{color:var(--accent-ink);background:var(--accent-soft);border-color:var(--accent)}
+.sexbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .step-tools{display:flex;justify-content:center;margin-top:16px}
 .linkbtn{
   font:inherit;font-size:12.5px;font-weight:600;color:var(--ink2);
@@ -766,8 +779,8 @@ const PRODUCTS = {
   "폴리C":         {n:"폴리 C", d:"복합 비타민C로 지속성 높은 항산화와 결합조직 건강"},
   "E프라임":       {n:"E-프라임", d:"비타민E로 세포막 보호와 항산화 케어"},
   "브레인PS":      {n:"브레인PS", d:"포스파티딜세린으로 집중력·기억력 관리에 도움을 주는 뇌 영양"},
-  "코어아미노드링크": {n:"코어 아미노 드링크", d:"근육 단백질 합성과 빠른 회복을 돕는 9가지 필수 아미노산 배합 단백질 음료"},
-  "팔메토":        {n:"팔메토", d:"팔메토 열매 추출물로 활력과 건강한 리듬 관리"},
+  "코어아미노드링크": {n:"코어 아미노 드링크", d:"9가지 필수 아미노산으로 근육 단백질 합성과 활력 회복 지원"},
+  "팔메토":        {n:"팔메토", d:"2026년 하반기 출시 예정 · 남성 활력 및 건강 관리"},
   "마린콜라겐":    {n:"마린콜라겐", d:"저분자 마린콜라겐으로 피부 탄력과 수분 보충에 도움"},
   "셀라비브":      {n:"셀라비브", d:"보습·탄력·피부 장벽을 챙기는 데일리 스킨케어 라인"}
 };
@@ -877,9 +890,20 @@ function esc(s){
 }
 
 /* 영역 제품 추천: products[0] = 필수, 나머지 = 추가 선택 (각 제품에 한 줄 설명) */
+/* 성별 분기: F 호르몬 추천 제품을 성별에 맞게 나눈다.
+   여: 이소플라본 플러스가 필수, 팔메토 제외 / 남·미선택: 마그네칼 D가 필수, 이소플라본 제외 */
+function isFemale(){ return info("sex") === "여"; }
+function areaProducts(a){
+  if(a.k === "F"){
+    return isFemale() ? a.products.filter(raw => raw !== "팔메토")
+                      : a.products.filter(raw => raw !== "이소플라본");
+  }
+  return a.products;
+}
 function productHtml(a){
-  const req = prodOf(a.products[0]);
-  const rest = a.products.slice(1).map(prodOf);
+  const list = areaProducts(a);
+  const req = prodOf(list[0]);
+  const rest = list.slice(1).map(prodOf);
   return `<div class="prod">
           <div class="reqline">
             <span class="reqb">★ 필수</span>
@@ -936,14 +960,15 @@ function pickPack(tops){
 }
 function extraOptions(attention, plain){
   const has = k => attention.some(a=>a.k === k);
+  const female = isFemale();
   const opts = [];
   if(has("A")) opts.push({raw:"프로글루카뮨", text:"면역·회복 관리가 크면"});
   if(has("I")) opts.push({raw:"프로글루코사민", text:"관절·뼈(골격)가 높으면"});
-  if(has("F")) opts.push({raw:"이소플라본", text:"여성 리듬이 고민이면"});
+  if(has("F") && female) opts.push({raw:"이소플라본", text:"여성 리듬이 고민이면"});
   if(!opts.length){
     opts.push({raw:"프로글루카뮨", text:"면역·회복은"});
     opts.push({raw:"프로글루코사민", text:"관절·뼈는"});
-    opts.push({raw:"이소플라본", text:"여성 리듬은"});
+    if(female) opts.push({raw:"이소플라본", text:"여성 리듬은"});
   }
   return opts.map(o=>{
     const n = prodOf(o.raw).n;
@@ -1049,6 +1074,13 @@ function renderStep(){
       <p class="nc-desc">입력한 이름은 결과 화면과 결과지에 그대로 표시돼요.</p>
       <input id="f-name" type="text" value="${esc(info("name"))}" placeholder="예: 홍길동 또는 카톡 닉네임" autocomplete="nickname" maxlength="20" enterkeyhint="done" aria-label="이름 또는 카톡 닉네임 (필수)" aria-describedby="f-name-err">
       <p class="nc-err" id="f-name-err" role="alert" hidden>결과를 확인할 이름 또는 카톡 닉네임을 입력해 주세요.</p>
+      <div class="sexfield">
+        <span class="sexlabel" id="sexlabel">성별 <em>선택 · 결과 맞춤 안내에 쓰여요</em></span>
+        <div class="sexrow" role="group" aria-labelledby="sexlabel">
+          <button type="button" class="sexbtn${info("sex")==="남" ? " on" : ""}" data-sex="남" aria-pressed="${info("sex")==="남" ? "true" : "false"}">남</button>
+          <button type="button" class="sexbtn${info("sex")==="여" ? " on" : ""}" data-sex="여" aria-pressed="${info("sex")==="여" ? "true" : "false"}">여</button>
+        </div>
+      </div>
     </div>` : "";
   const cards = list.map(([n,text,areas])=>{
     const on = selected.has(n);
@@ -1082,6 +1114,21 @@ function renderStep(){
       if(e.key === "Enter"){ e.preventDefault(); $("next").click(); }
     });
   }
+
+  /* 성별 토글: 다시 누르면 선택 해제. 고른 값은 sessionStorage(hc.info.sex)에만 둔다. */
+  const sexBtns = quizEl.querySelectorAll(".sexbtn");
+  sexBtns.forEach(btn => {
+    btn.addEventListener("click", ()=>{
+      const val = btn.dataset.sex;
+      const next = info("sex") === val ? "" : val;
+      if(next) store.set(IKEY("sex"), next); else store.del(IKEY("sex"));
+      sexBtns.forEach(b=>{
+        const on = next && b.dataset.sex === next;
+        b.classList.toggle("on", !!on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    });
+  });
 
   $("stepreset").onclick = ()=>{
     list.forEach(([n])=>{
@@ -1482,6 +1529,7 @@ function renderResult(){
   $("restart").onclick = ()=>{
     ITEMS.forEach(([n])=>{ selected.delete(n); store.del(KEY(n)); });
     store.del(IKEY("name"));
+    store.del(IKEY("sex"));
     store.del(SUBFLAG);
     store.del("consult");
     submitState = "idle";
@@ -1528,10 +1576,11 @@ function resultText(data, total, bandName, name, metaBits, stamp, attention, top
   if(attention.length){
     lines.push("▍집중 관리 TOP 3");
     attention.slice(0,3).forEach((a,i)=>{
-      const rq = prodOf(a.products[0]);
+      const list = areaProducts(a);
+      const rq = prodOf(list[0]);
       lines.push(`${i+1}. ${a.k} ${a.name} (${a.score}점 · ${a.verdict})`);
       lines.push(`   ★ 필수 — ${rq.n}${rq.d ? " · " + rq.d : ""}`);
-      if(a.products.length > 1) lines.push(`   추가 선택 — ${a.products.slice(1).map(raw=>prodOf(raw).n).join(", ")}`);
+      if(list.length > 1) lines.push(`   추가 선택 — ${list.slice(1).map(raw=>prodOf(raw).n).join(", ")}`);
     });
   }else{
     lines.push("▍집중 관리 TOP 3: 경계 이상 영역 없음");
