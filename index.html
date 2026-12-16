@@ -120,7 +120,7 @@ body.scrolled .topbar{border-bottom-color:var(--line)}
 .card + .card{margin-top:14px}
 .sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 14px}
 .sec h2{margin:0;font-family:var(--font);font-size:17.5px;font-weight:700;letter-spacing:-.015em}
-.sec > span{font-weight:500;font-size:10.5px;line-height:1;color:var(--ink2);letter-spacing:.08em;text-transform:uppercase}
+.sec > span{flex:0 0 auto;font-weight:500;font-size:10.5px;line-height:1;color:var(--ink2);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .kicker{font-weight:600;font-size:10.5px;line-height:1;letter-spacing:.1em;color:var(--accent);text-transform:uppercase}
 
 /* ── 인트로 ──────────────────────────────── */
@@ -460,7 +460,7 @@ h1 em{font-style:normal;color:var(--accent)}
 /* ── 맞춤 리셋 플랜 · 유지·예방 ───────────── */
 .reset{border-color:color-mix(in srgb,var(--accent) 34%,var(--line))}
 .reset .sec{margin-bottom:10px}
-.reset .sec h2,.keep .sec h2{word-break:keep-all}
+.reset .sec h2,.keep .sec h2{word-break:keep-all;text-wrap:balance}
 .reset-track{
   display:inline-flex;align-items:center;
   font-weight:700;font-size:11px;line-height:1;letter-spacing:.01em;
@@ -534,13 +534,14 @@ h1 em{font-style:normal;color:var(--accent)}
 .plan-list li b{font-size:12.5px;font-weight:700;color:var(--ink);margin-right:5px}
 .shop{border-color:color-mix(in srgb,var(--accent) 34%,var(--line))}
 .shop-lede{margin:0 0 11px;font-size:13px;line-height:1.55;color:var(--ink2);text-align:center;word-break:keep-all}
-.consult .btn{font-size:14.5px;line-height:1.45;padding:15px 16px;text-wrap:balance}
+.consult .btn{font-size:14.5px;line-height:1.45;padding:15px 16px;text-wrap:balance;word-break:keep-all}
 
 .actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
 .actions .note-s{margin:0 0 0;font-size:11.5px;color:var(--ink2);line-height:1.55;text-align:center}
 
 /* ── 1:1 상담 신청 (결과 맨 아래 · 선택) ────── */
 .consult{border-color:color-mix(in srgb,var(--accent) 32%,var(--line))}
+.consult .sec h2{word-break:keep-all;text-wrap:balance}
 .consult-lede{margin:-4px 0 14px;font-size:13px;line-height:1.6;color:var(--ink2);word-break:keep-all}
 .consult-field{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
 .consult-field label{font-size:11.5px;font-weight:600;color:var(--ink2)}
@@ -899,16 +900,16 @@ const RESET_CORE = [
   {label:"장내 비우기 · 소화", items:["프로바이오틱","화이버지 플러스","유기농곡물효소","알로엔즈"]}
 ];
 const RESET_FLOW = [
-  {tag:"1단계 · 5~7일", title:"집중 리셋", desc:"뉴트리밀 하루 3끼 + 기본 리셋 구성을 가볍게 시작"},
-  {tag:"2단계", title:"체지방 관리", desc:"뉴트리밀 하루 2끼 + 건강한 일반식 1끼, 기본 리셋 구성은 계속"},
+  {tag:"1단계 · 5~7일", title:"집중 비우기", desc:"뉴트리밀 하루 3끼 + 기본 비우기·채우기 구성을 가볍게 시작"},
+  {tag:"2단계", title:"체지방 관리", desc:"뉴트리밀 하루 2끼 + 건강한 일반식 1끼, 기본 비우기·채우기 구성은 계속"},
   {tag:"3단계 · 1달", title:"일상 유지", desc:"뉴트리밀 하루 1끼 + 일반식 2끼, 좋은 습관으로 유지"}
 ];
 const PACKS = {
   liver: {name:"간건강 팩", items:["헬스팩","바이오메가","헤파실"],
-          why:"호르몬(F)·피로/소화(C)·장관(D) 영역이 높게 나온 경우에 맞춘 구성이에요. 기본 리셋에 더해 간 건강과 에너지 대사를 함께 챙겨요.",
+          why:"호르몬(F)·피로/소화(C)·장관(D) 영역이 높게 나온 경우에 맞춘 구성이에요. 기본 비우기·채우기에 더해 간 건강과 에너지 대사를 함께 챙겨요.",
           whyOne:"호르몬·소화·장관에 맞춘 간 건강·대사 보강"},
   circ: {name:"혈행·활력 팩", items:["헬스팩","바이오메가","코퀴논30"],
-         why:"순환(B) 영역이 경계·불량 상위에 포함된 경우에 맞춘 구성이에요. 기본 리셋에 더해 원활한 혈행과 활력 관리를 챙겨요.",
+         why:"순환(B) 영역이 경계·불량 상위에 포함된 경우에 맞춘 구성이에요. 기본 비우기·채우기에 더해 원활한 혈행과 활력 관리를 챙겨요.",
          whyOne:"순환 영역에 맞춘 혈행·활력 보강"},
   energy: {name:"에너지 부스터팩", items:["헬스팩","바이오메가","프로후라바놀"],
            why:"면역(A)·뇌신경(E)·피부(J) 등 전반적인 활력과 면역·항산화 관리가 필요한 경우에 맞춘 구성이에요.",
@@ -979,19 +980,19 @@ function resetCardHtml(tops, attention){
       <li><span class="rf-tag">${esc(s.tag)}</span><b>${esc(s.title)}</b><em>${esc(s.desc)}</em></li>`).join("");
 
   return `<section class="card reset" style="margin-top:14px">
-      <div class="sec"><h2>지금 내 몸에 필요한 맞춤 리셋 플랜</h2><span>Reset</span></div>
-      <span class="reset-track">5~7일 집중 리셋 → 체지방 관리 → 1달 유지</span>
-      <p class="reset-lede">비우기·채우기로 몸의 기본값을 되돌리는 5~7일 리셋 루틴이에요.</p>
+      <div class="sec"><h2>지금 내 몸에 필요한<br>몸속 비우기 &amp; 채우기</h2><span>Cleanse &amp; Fill</span></div>
+      <span class="reset-track">5~7일 몸속 비우기 → 체지방 관리 → 1달 유지</span>
+      <p class="reset-lede">비우기·채우기로 몸의 기본값을 되돌리는 5~7일 루틴이에요.</p>
       ${packHtml}
       <details class="rst-more">
-        <summary><span>기본 리셋 최소 구성 8종 · 3단계 진행법 보기</span><span class="rst-more-arrow" aria-hidden="true">▾</span></summary>
+        <summary><span>기본 비우기·채우기 8종 · 3단계 진행법 보기</span><span class="rst-more-arrow" aria-hidden="true">▾</span></summary>
         <div class="rst-more-body">
           <div class="rst-sec">
-            <div class="rb-head"><h3>기본 리셋 최소 구성</h3><span>Essential</span></div>
+            <div class="rb-head"><h3>기본 비우기·채우기 구성</h3><span>Essential</span></div>
             ${coreHtml}
           </div>
           <div class="rst-sec">
-            <div class="rb-head"><h3>리셋 3단계</h3><span>Flow</span></div>
+            <div class="rb-head"><h3>비우기·채우기 3단계</h3><span>Flow</span></div>
             <ol class="rf">${flowHtml}</ol>
             <p class="reset-tip">세 단계 모두 규칙적인 식사 시간, 충분한 수면(12~6시 취침), 굶지 않기와 물 충분히 마시기를 함께 챙겨 주세요.</p>
           </div>
@@ -1416,21 +1417,21 @@ function renderResult(){
     ${planHtml}
 
     <section class="card shop" style="margin-top:14px">
-      <p class="shop-lede">${attention.length >= 2 ? "맞춤 리셋 플랜 구성을 공식몰에서 바로 확인해 보세요." : "매일 챙기는 기초 영양을 공식몰에서 바로 만나 보세요."}</p>
+      <p class="shop-lede">${attention.length >= 2 ? "맞춤 비우기·채우기 구성을 공식몰에서 바로 확인해 보세요." : "매일 챙기는 기초 영양을 공식몰에서 바로 만나 보세요."}</p>
       <a class="btn" href="${MALL}" target="_blank" rel="noopener" id="mallbtn">🛒 헬시어라운드 공식몰에서 제품 보기</a>
     </section>
 
     <section class="card consult" style="margin-top:14px">
-      <div class="sec"><h2>1:1 맞춤 리셋 플랜 · 식단 가이드</h2><span>Optional</span></div>
-      <p class="consult-lede">내 결과에 딱 맞는 1~2주 리셋 구성과 섭취 순서만 가볍게 정리해 드려요.<br>연락처를 남기시면 담당자가 결과지를 함께 보며 1:1로 안내해 드립니다.</p>
+      <div class="sec"><h2>1:1 맞춤 <span style="white-space:nowrap">비우기·채우기</span> · <span style="white-space:nowrap">식단 가이드</span></h2><span>Optional</span></div>
+      <p class="consult-lede">내 결과에 딱 맞는 1~2주 몸속 비우기·채우기 구성과 섭취 순서만 가볍게 정리해 드려요.<br>연락처를 남기시면 담당자가 결과지를 함께 보며 1:1로 안내해 드립니다.</p>
       <div class="consult-field">
         <label for="c-contact">연락처 <span>휴대폰 번호 또는 카카오톡 ID · 선택</span></label>
         <input id="c-contact" type="text" inputmode="text" autocomplete="off" placeholder="010-0000-0000 또는 카톡ID">
       </div>
-      <button class="btn" id="consultsend">내 결과 맞춤 리셋 플랜(구성·먹는 법) 받아보기</button>
+      <button class="btn" id="consultsend">내 결과 맞춤 비우기·채우기 플랜(구성·먹는 법) 받아보기</button>
       <div class="sendline" id="consultstate" hidden></div>
       <p class="consult-alt">연락처를 남기지 않아도 괜찮아요. 결과는 그대로 보실 수 있고,<br>궁금한 점은 아래 카톡으로 바로 물어보셔도 됩니다.</p>
-      <a class="btn ghost" href="${KAKAO}" target="_blank" rel="noopener" id="kakaobtn">💬 1:1 카톡으로 내 리셋 조합 물어보기</a>
+      <a class="btn ghost" href="${KAKAO}" target="_blank" rel="noopener" id="kakaobtn"><span>💬 1:1 카톡으로 내 <span style="white-space:nowrap">비우기·채우기</span> 조합 물어보기</span></a>
       <p class="note-s">카카오톡 앱이 열리면 <b>헬시어라운드와 1:1 대화</b>가 바로 연결됩니다.<br>결과를 함께 보면서 상담받을 수 있어요.</p>
     </section>
 
@@ -1538,10 +1539,10 @@ function resultText(data, total, bandName, name, metaBits, stamp, attention, top
   lines.push("");
   if(attention.length >= 2){
     const pk = pickPack(tops);
-    lines.push("▍지금 내 몸에 필요한 맞춤 리셋 플랜");
-    lines.push("5~7일 집중 리셋 → 체지방 관리 → 1달 유지");
-    lines.push("소화 모드를 줄이고 비우기·채우기 모드를 늘리는 5~7일 집중 리셋으로 몸의 기본값을 되돌리고, 체지방 관리와 1달 유지 단계로 이어가는 루틴이에요.");
-    lines.push("· 기본 리셋 최소 구성");
+    lines.push("▍지금 내 몸에 필요한 몸속 비우기 & 채우기");
+    lines.push("5~7일 몸속 비우기 → 체지방 관리 → 1달 유지");
+    lines.push("소화 모드를 줄이고 비우기·채우기 모드를 늘리는 5~7일 몸속 비우기·채우기로 몸의 기본값을 되돌리고, 체지방 관리와 1달 유지 단계로 이어가는 루틴이에요.");
+    lines.push("· 기본 비우기·채우기 구성");
     RESET_CORE.forEach(g=>{
       lines.push(`  [${g.label}] ${g.items.map(raw=>prodOf(raw).n).join(" · ")}`);
     });
@@ -1551,7 +1552,7 @@ function resultText(data, total, bandName, name, metaBits, stamp, attention, top
       lines.push(`  ${pk.why}`);
       lines.push(`  추가 맞춤 옵션: ${extraOptions(attention, true)}`);
     }
-    lines.push("· 리셋 3단계");
+    lines.push("· 비우기·채우기 3단계");
     RESET_FLOW.forEach(s=> lines.push(`  ${s.tag} ${s.title} — ${s.desc}`));
     lines.push("  규칙적인 식사 시간, 충분한 수면(12~6시 취침), 굶지 않기와 물 충분히 마시기를 함께 챙겨 주세요.");
   }else{
