@@ -437,7 +437,7 @@ h1 em{font-style:normal;color:var(--accent)}
   color:var(--accent-ink);background:var(--accent-soft);
   padding:7px 10px;border-radius:99px;
 }
-.reset-lede{margin:11px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink);word-break:keep-all}
+.reset-lede{margin:10px 0 0;font-size:13px;line-height:1.55;color:var(--ink);word-break:keep-all}
 .reset-block{margin-top:14px;padding-top:13px;border-top:1px dashed var(--line)}
 .rb-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px}
 .rb-head h3{margin:0;font-size:13.5px;font-weight:700;color:var(--ink)}
@@ -454,17 +454,35 @@ h1 em{font-style:normal;color:var(--accent)}
 .rst-list li{font-size:12px;line-height:1.5;color:var(--ink2);word-break:keep-all}
 .rst-list li b{font-size:12.5px;font-weight:700;color:var(--ink);margin-right:5px}
 .packbox{
+  margin-top:12px;
   background:color-mix(in srgb,var(--accent) 7%,var(--surface2));
   border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));
   border-radius:14px;padding:13px;
 }
-.pack-head{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:7px}
+.pack-head{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:6px}
 .pack-name{
-  font-family:Hahmlet,serif;font-size:16px;font-weight:600;color:var(--accent-ink);
-  background:var(--accent-soft);padding:5px 9px;border-radius:8px;
+  font-family:Hahmlet,serif;font-size:18px;font-weight:600;color:var(--accent-ink);
+  background:var(--accent-soft);padding:5px 10px;border-radius:8px;
 }
 .pack-areas{font-size:11px;color:var(--ink2)}
-.pack-why{margin:0 0 9px;font-size:12px;line-height:1.55;color:var(--ink2);word-break:keep-all}
+.pack-why{margin:0 0 9px;font-size:12.5px;line-height:1.5;color:var(--ink);word-break:keep-all}
+.pack-list li{font-size:12px;line-height:1.5}
+/* 기본 리셋 최소 구성·3단계는 접힌 상세 보기 안에 둔다 */
+.rst-more{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.rst-more > summary{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  min-height:44px;padding:10px 12px;border-radius:12px;
+  background:var(--surface2);color:var(--ink);
+  font-size:12.5px;font-weight:700;line-height:1.45;word-break:keep-all;
+  cursor:pointer;list-style:none;
+}
+.rst-more > summary::-webkit-details-marker{display:none}
+.rst-more > summary:active{opacity:.72}
+.rst-more > summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rst-more-arrow{flex:0 0 auto;font-style:normal;font-size:11px;line-height:1;color:var(--accent);transition:transform .2s ease}
+.rst-more[open] .rst-more-arrow{transform:rotate(180deg)}
+.rst-more-body{margin-top:10px}
+.rst-sec + .rst-sec{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
 .opt-extra{margin:9px 0 0;padding-top:8px;border-top:1px dashed var(--line);font-size:11.5px;line-height:1.6;color:var(--ink2);word-break:keep-all}
 .opt-extra b{color:var(--ink);font-weight:700}
 .opt-extra .oe-label{
@@ -867,11 +885,14 @@ const RESET_FLOW = [
 ];
 const PACKS = {
   liver: {name:"간건강 팩", items:["헬스팩","바이오메가","헤파실"],
-          why:"호르몬(F)·피로/소화(C)·장관(D) 영역이 높게 나온 경우에 맞춘 구성이에요. 기본 리셋에 더해 간 건강과 에너지 대사를 함께 챙겨요."},
+          why:"호르몬(F)·피로/소화(C)·장관(D) 영역이 높게 나온 경우에 맞춘 구성이에요. 기본 리셋에 더해 간 건강과 에너지 대사를 함께 챙겨요.",
+          whyOne:"호르몬·소화·장관에 맞춘 간 건강·대사 보강"},
   circ: {name:"혈행·활력 팩", items:["헬스팩","바이오메가","코퀴논30"],
-         why:"순환(B) 영역이 경계·불량 상위에 포함된 경우에 맞춘 구성이에요. 기본 리셋에 더해 원활한 혈행과 활력 관리를 챙겨요."},
+         why:"순환(B) 영역이 경계·불량 상위에 포함된 경우에 맞춘 구성이에요. 기본 리셋에 더해 원활한 혈행과 활력 관리를 챙겨요.",
+         whyOne:"순환 영역에 맞춘 혈행·활력 보강"},
   energy: {name:"에너지 부스터팩", items:["헬스팩","바이오메가","프로후라바놀"],
-           why:"면역(A)·뇌신경(E)·피부(J) 등 전반적인 활력과 면역·항산화 관리가 필요한 경우에 맞춘 구성이에요."}
+           why:"면역(A)·뇌신경(E)·피부(J) 등 전반적인 활력과 면역·항산화 관리가 필요한 경우에 맞춘 구성이에요.",
+           whyOne:"면역·뇌신경·피부 등 전반 활력 보강"}
 };
 const PACK_RULES = [
   {key:"liver", areas:["F","C","D"]},
@@ -928,8 +949,8 @@ function resetCardHtml(tops, attention){
     packHtml = `<div class="reset-block packbox">
         <div class="rb-head"><h3>내 결과 맞춤 추천 팩</h3><span>Pack</span></div>
         <div class="pack-head"><span class="pack-name">${esc(pk.name)}</span><span class="pack-areas">${esc(pk.hitNames.join(" · "))} 영역 기준</span></div>
-        <p class="pack-why">${esc(pk.why)}</p>
-        <ul class="rst-list">${items}</ul>
+        <p class="pack-why">${esc(pk.whyOne || pk.why)}</p>
+        <ul class="rst-list pack-list">${items}</ul>
         <p class="opt-extra"><b class="oe-label">추가 맞춤 옵션</b> ${extraOptions(attention)}</p>
       </div>`;
   }
@@ -940,17 +961,22 @@ function resetCardHtml(tops, attention){
   return `<section class="card reset" style="margin-top:14px">
       <div class="sec"><h2>지금 내 몸에 필요한 맞춤 리셋 플랜</h2><span>Reset</span></div>
       <span class="reset-track">5~7일 집중 리셋 → 체지방 관리 → 1달 유지</span>
-      <p class="reset-lede">소화 모드를 줄이고 비우기·채우기 모드를 늘리는 5~7일 집중 리셋으로 몸의 기본값을 되돌리고, 체지방 관리와 1달 유지 단계로 이어가는 루틴이에요.</p>
-      <div class="reset-block">
-        <div class="rb-head"><h3>기본 리셋 최소 구성</h3><span>Essential</span></div>
-        ${coreHtml}
-      </div>
+      <p class="reset-lede">비우기·채우기로 몸의 기본값을 되돌리는 5~7일 리셋 루틴이에요.</p>
       ${packHtml}
-      <div class="reset-block">
-        <div class="rb-head"><h3>리셋 3단계</h3><span>Flow</span></div>
-        <ol class="rf">${flowHtml}</ol>
-        <p class="reset-tip">세 단계 모두 규칙적인 식사 시간, 충분한 수면(12~6시 취침), 굶지 않기와 물 충분히 마시기를 함께 챙겨 주세요.</p>
-      </div>
+      <details class="rst-more">
+        <summary><span>기본 리셋 최소 구성 8종 · 3단계 진행법 보기</span><span class="rst-more-arrow" aria-hidden="true">▾</span></summary>
+        <div class="rst-more-body">
+          <div class="rst-sec">
+            <div class="rb-head"><h3>기본 리셋 최소 구성</h3><span>Essential</span></div>
+            ${coreHtml}
+          </div>
+          <div class="rst-sec">
+            <div class="rb-head"><h3>리셋 3단계</h3><span>Flow</span></div>
+            <ol class="rf">${flowHtml}</ol>
+            <p class="reset-tip">세 단계 모두 규칙적인 식사 시간, 충분한 수면(12~6시 취침), 굶지 않기와 물 충분히 마시기를 함께 챙겨 주세요.</p>
+          </div>
+        </div>
+      </details>
     </section>`;
 }
 
